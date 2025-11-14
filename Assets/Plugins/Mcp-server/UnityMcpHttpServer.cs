@@ -12,7 +12,8 @@ public class UnityMcpHttpServer : MonoBehaviour
 
     private void Awake()
     {
-        var url = "http://localhost:" + port + "/";
+        //var url = "http://localhost:" + port + "/";
+        var url = "http://127.0.0.1:8888/";
 
         _server = new WebServer(options => options
                 .WithUrlPrefix(url)

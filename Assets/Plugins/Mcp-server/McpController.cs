@@ -1,5 +1,4 @@
 using System;
-using System.Threading;
 using System.Threading.Tasks;
 using EmbedIO;
 using EmbedIO.Routing;
@@ -25,17 +24,18 @@ public class McpController : WebApiController
 
         try
         {
+            // Run the MCP server over this SSE transport
             await server.RunAsync(token);
         }
         catch (OperationCanceledException)
         {
-            // Normal shutdown
+            // Normal shutdown (Unity stopping or play mode ending)
         }
         finally
         {
             UnityMcpConfig.CurrentTransport = null;
 
-            // Explicitly dispose instead of await using
+            // Explicit async dispose, no 'await using' so we avoid IAsyncDisposable at compile time
             try
             {
                 await server.DisposeAsync();
@@ -46,7 +46,7 @@ public class McpController : WebApiController
 
             try
             {
-                transport.Dispose();
+                await transport.DisposeAsync();
             }
             catch
             {
